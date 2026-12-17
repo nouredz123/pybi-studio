@@ -1,0 +1,33 @@
+..
+=== Retail sales (business): 1515 rows x 9 cols | quality 94/100 | dups 15 | missing 85 | outliers 86
+    Removed 15 duplicate rows.
+    after cleaning -> quality 97/100, missing 0, dups 0
+    8 chart types rendered
+    ML regression {'r2': 0.723, 'mae': 145.816, 'rmse': 460.379, 'baseline_mae': 666.516, 'cv_mean': 0.59, 'cv_std': 0.247}
+     - The model explains 72% of the variation in 'revenue' on unseen rows. Its average error is 146, compared with 667 for always predicting the average.
+     - Accuracy varies noticeably between data splits, so treat the result with caution.
+     - Most influential columns: unit_price, units, order_date__month.
+    prediction for a typical row: 540.8130000000001
+.
+=== Student performance (education): 800 rows x 8 cols | quality 95/100 | dups 0 | missing 70 | outliers 50
+    Removed 0 duplicate rows.
+    after cleaning -> quality 97/100, missing 0, dups 0
+    8 chart types rendered
+    ML classification {'accuracy': 1.0, 'baseline_accuracy': 0.82, 'precision': 1.0, 'recall': 1.0, 'f1': 1.0, 'cv_mean': 1.0, 'cv_std': 0.0}
+     - On 200 unseen rows the model predicted 'passed' correctly 100% of the time. Always guessing the most common class would score 82%.
+     - Most influential columns: final_score.
+     - Near-perfect score: a feature may be a direct giveaway of the target (data leakage). Check the top columns and remove any that would not be known at prediction time.
+    prediction for a typical row: no
+.
+=== Machine failures (engineering): 1200 rows x 7 cols | quality 88/100 | dups 0 | missing 85 | outliers 211
+    Removed 0 duplicate rows.
+    after cleaning -> quality 90/100, missing 0, dups 0
+    8 chart types rendered
+    ML classification {'accuracy': 0.877, 'baseline_accuracy': 0.877, 'precision': 0.844, 'recall': 0.877, 'f1': 0.848, 'cv_mean': 0.878, 'cv_std': 0.009}
+     - On 300 unseen rows the model predicted 'failure' correctly 88% of the time. Always guessing the most common class would score 88%.
+     - The model barely beats the naive guess, so these features may not predict the target well.
+     - Most influential columns: vibration_mm_s, machine_type, operating_hours.
+    prediction for a typical row: 0
+.
+../../../usr/local/lib/python3.12/dist-packages/fastapi/testclient.py:1
+    from starlette.testclient import TestClient as TestClient  # noqa
